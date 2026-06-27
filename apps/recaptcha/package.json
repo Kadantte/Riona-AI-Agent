@@ -4,10 +4,10 @@
   "private": true,
   "description": "Riona reCAPTCHA ML model and solver service",
   "scripts": {
-    "dev": "ts-node -r tsconfig-paths/register src/scripts/start.ts",
+    "dev": "node init && ts-node -r tsconfig-paths/register src/scripts/start.ts",
     "train": "ts-node -r tsconfig-paths/register src/scripts/train.ts",
     "collect": "ts-node -r tsconfig-paths/register src/scripts/collect_data.ts",
-    "build": "tsc && tsc-alias",
+    "build": "node init && tsc && tsc-alias",
     "serve": "node dist/scripts/start.js",
     "typecheck": "tsc --noEmit"
   },
