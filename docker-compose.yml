@@ -1,13 +1,21 @@
 services:
-  instagram-ai-mongodb:
-    image: mongodb/mongodb-community-server:latest
-    container_name: instagram-ai-mongodb
+  postgres:
+    image: postgres:16-alpine
+    container_name: riona-postgres
     ports:
-      - "27017:27017"
-    networks:
-      - instagram-ai-network
-    restart: always
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: riona_ai_agent
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d riona_ai_agent']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
-networks:
-  instagram-ai-network:
-    external: true
+volumes:
+  postgres_data:
